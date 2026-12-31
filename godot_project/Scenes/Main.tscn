@@ -1,0 +1,156 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://Scripts/main.gd" id="1"]
+[ext_resource type="PackedScene" path="res://Scenes/Fighter.tscn" id="2"]
+[ext_resource type="Texture2D" path="res://Assets/Stages/clocktower.jpg" id="3"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1")
+
+[node name="StageLayer" type="Node2D" parent="."]
+
+[node name="Background" type="Sprite2D" parent="StageLayer"]
+position = Vector2(640, 360)
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("3")
+
+[node name="Fighters" type="Node2D" parent="."]
+
+[node name="PlayerFighter" parent="Fighters" instance=ExtResource("2")]
+position = Vector2(360, 612)
+
+[node name="CpuFighter" parent="Fighters" instance=ExtResource("2")]
+position = Vector2(920, 612)
+
+[node name="FXLayer" type="Node2D" parent="."]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(640, 360)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="TopBar" type="HBoxContainer" parent="HUD"]
+offset_left = 24.0
+offset_top = 18.0
+offset_right = 1256.0
+offset_bottom = 104.0
+theme_override_constants/separation = 18
+
+[node name="P1Panel" type="VBoxContainer" parent="HUD/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="NameLabel" type="Label" parent="HUD/TopBar/P1Panel"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "ROOK"
+
+[node name="HPBar" type="ProgressBar" parent="HUD/TopBar/P1Panel"]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+max_value = 1000.0
+value = 1000.0
+
+[node name="TimerPanel" type="PanelContainer" parent="HUD/TopBar"]
+custom_minimum_size = Vector2(96, 80)
+layout_mode = 2
+
+[node name="TimerLabel" type="Label" parent="HUD/TopBar/TimerPanel"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 42
+text = "99"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="P2Panel" type="VBoxContainer" parent="HUD/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="NameLabel" type="Label" parent="HUD/TopBar/P2Panel"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "VANTA"
+horizontal_alignment = 2
+
+[node name="HPBar" type="ProgressBar" parent="HUD/TopBar/P2Panel"]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+max_value = 1000.0
+value = 1000.0
+fill_mode = 1
+
+[node name="ComboLabel" type="Label" parent="HUD"]
+offset_left = 40.0
+offset_top = 124.0
+offset_right = 360.0
+offset_bottom = 180.0
+theme_override_font_sizes/font_size = 34
+text = ""
+
+[node name="AnnouncementLabel" type="Label" parent="HUD"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -280.0
+offset_top = -50.0
+offset_right = 280.0
+offset_bottom = 50.0
+theme_override_font_sizes/font_size = 56
+text = "FIGHT!"
+horizontal_alignment = 1
+
+[node name="BottomBar" type="HBoxContainer" parent="HUD"]
+offset_left = 24.0
+offset_top = 652.0
+offset_right = 1256.0
+offset_bottom = 696.0
+theme_override_constants/separation = 16
+
+[node name="P1Meter" type="ProgressBar" parent="HUD/BottomBar"]
+custom_minimum_size = Vector2(260, 26)
+layout_mode = 2
+max_value = 300.0
+
+[node name="LightBtn" type="Button" parent="HUD/BottomBar"]
+layout_mode = 2
+text = "LIGHT"
+
+[node name="HeavyBtn" type="Button" parent="HUD/BottomBar"]
+layout_mode = 2
+text = "HEAVY"
+
+[node name="SpecialBtn" type="Button" parent="HUD/BottomBar"]
+layout_mode = 2
+text = "SPECIAL"
+
+[node name="SuperBtn" type="Button" parent="HUD/BottomBar"]
+layout_mode = 2
+text = "SUPER"
+
+[node name="TagBtn" type="Button" parent="HUD/BottomBar"]
+layout_mode = 2
+text = "TAG"
+
+[node name="AssistBtn" type="Button" parent="HUD/BottomBar"]
+layout_mode = 2
+text = "ASSIST"
+
+[node name="BackBtn" type="Button" parent="HUD/BottomBar"]
+layout_mode = 2
+text = "MENU"
+
+[node name="P2Meter" type="ProgressBar" parent="HUD/BottomBar"]
+custom_minimum_size = Vector2(260, 26)
+layout_mode = 2
+max_value = 300.0
+fill_mode = 1
+
+[connection signal="pressed" from="HUD/BottomBar/LightBtn" to="." method="_on_btn_light_pressed"]
+[connection signal="pressed" from="HUD/BottomBar/HeavyBtn" to="." method="_on_btn_heavy_pressed"]
+[connection signal="pressed" from="HUD/BottomBar/SpecialBtn" to="." method="_on_btn_special_pressed"]
+[connection signal="pressed" from="HUD/BottomBar/SuperBtn" to="." method="_on_btn_super_pressed"]
+[connection signal="pressed" from="HUD/BottomBar/TagBtn" to="." method="_on_btn_tag_pressed"]
+[connection signal="pressed" from="HUD/BottomBar/AssistBtn" to="." method="_on_btn_assist_pressed"]
+[connection signal="pressed" from="HUD/BottomBar/BackBtn" to="." method="_on_btn_back_pressed"]

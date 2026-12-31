@@ -1,0 +1,6 @@
+{
+  "name": "Iron Fist Arena",
+  "description": "Arcade HD 3v3 tag-team fighting game inspired by classic Xbox fighters, featuring ROOK, VANTA, custom Fighter Editor, customizable Android touch controls, and a complete downloadable Godot 4.8 project ZIP.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

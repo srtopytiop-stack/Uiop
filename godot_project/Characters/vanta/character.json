@@ -1,0 +1,230 @@
+{
+  "schema_version": "2.0",
+  "id": "vanta",
+  "name": "VANTA",
+  "archetype": "Plasma Striker",
+  "colors": {
+    "primary": "#9333ea",
+    "accent": "#22d3ee"
+  },
+  "sprites": {
+    "sheet": "sprites.png",
+    "portrait": "portrait.jpg",
+    "columns": 8,
+    "rows": 10,
+    "cell_width": 192,
+    "cell_height": 192,
+    "scale": 1.45,
+    "facing_right": true
+  },
+  "stats": {
+    "max_hp": 980,
+    "walk_speed": 365,
+    "run_speed": 565,
+    "jump_force": 740,
+    "dash_speed": 857,
+    "weight": 1.0,
+    "attack_range": 115
+  },
+  "animations": {
+    "idle": {
+      "row": 0,
+      "start": 0,
+      "end": 7,
+      "fps": 9,
+      "loop": true
+    },
+    "walk": {
+      "row": 1,
+      "start": 0,
+      "end": 7,
+      "fps": 12,
+      "loop": true
+    },
+    "run": {
+      "row": 1,
+      "start": 0,
+      "end": 7,
+      "fps": 18,
+      "loop": true
+    },
+    "jump": {
+      "row": 2,
+      "start": 0,
+      "end": 7,
+      "fps": 12,
+      "loop": false
+    },
+    "crouch": {
+      "row": 5,
+      "start": 0,
+      "end": 2,
+      "fps": 6,
+      "loop": true
+    },
+    "light": {
+      "row": 3,
+      "start": 0,
+      "end": 7,
+      "fps": 18,
+      "loop": false,
+      "damage": 56,
+      "meter_gain": 8,
+      "hit_stun": 0.22,
+      "block_stun": 0.12,
+      "knockback": [
+        120,
+        0
+      ],
+      "range": 115,
+      "cancel_into": [
+        "heavy",
+        "special",
+        "super"
+      ],
+      "hitbox": {
+        "x": 72,
+        "y": -82,
+        "w": 84,
+        "h": 58
+      }
+    },
+    "heavy": {
+      "row": 4,
+      "start": 0,
+      "end": 7,
+      "fps": 14,
+      "loop": false,
+      "damage": 102,
+      "meter_gain": 14,
+      "hit_stun": 0.36,
+      "block_stun": 0.22,
+      "knockback": [
+        240,
+        -290
+      ],
+      "range": 135,
+      "cancel_into": [
+        "special",
+        "super"
+      ],
+      "launcher": true,
+      "hitbox": {
+        "x": 78,
+        "y": -92,
+        "w": 102,
+        "h": 72
+      }
+    },
+    "special": {
+      "row": 7,
+      "start": 0,
+      "end": 7,
+      "fps": 16,
+      "loop": false,
+      "damage": 165,
+      "meter_gain": 18,
+      "hit_stun": 0.44,
+      "block_stun": 0.26,
+      "knockback": [
+        340,
+        -200
+      ],
+      "range": 180,
+      "cancel_into": [
+        "super"
+      ],
+      "projectile": true,
+      "hitbox": {
+        "x": 85,
+        "y": -95,
+        "w": 120,
+        "h": 80
+      }
+    },
+    "super": {
+      "row": 7,
+      "start": 0,
+      "end": 7,
+      "fps": 20,
+      "loop": false,
+      "damage": 295,
+      "meter_gain": 0,
+      "meter_cost": 100,
+      "hit_stun": 0.65,
+      "block_stun": 0.34,
+      "knockback": [
+        520,
+        -420
+      ],
+      "range": 290,
+      "hitbox": {
+        "x": 96,
+        "y": -110,
+        "w": 220,
+        "h": 130
+      }
+    },
+    "block": {
+      "row": 5,
+      "start": 0,
+      "end": 7,
+      "fps": 10,
+      "loop": true
+    },
+    "hit": {
+      "row": 6,
+      "start": 0,
+      "end": 7,
+      "fps": 12,
+      "loop": false
+    },
+    "knockdown": {
+      "row": 8,
+      "start": 0,
+      "end": 7,
+      "fps": 10,
+      "loop": false
+    },
+    "getup": {
+      "row": 8,
+      "start": 7,
+      "end": 0,
+      "fps": 12,
+      "loop": false
+    },
+    "victory": {
+      "row": 9,
+      "start": 0,
+      "end": 7,
+      "fps": 10,
+      "loop": true
+    },
+    "defeat": {
+      "row": 8,
+      "start": 4,
+      "end": 7,
+      "fps": 8,
+      "loop": true
+    },
+    "taunt": {
+      "row": 9,
+      "start": 0,
+      "end": 4,
+      "fps": 10,
+      "loop": false
+    }
+  },
+  "sounds": {
+    "light": "res://Assets/Audio/whoosh.wav",
+    "heavy": "res://Assets/Audio/hit_heavy.wav",
+    "special": "sounds/voice_special.wav",
+    "super": "res://Assets/Audio/hit_super.wav",
+    "voice": "sounds/voice_attack.wav",
+    "hit": "res://Assets/Audio/hit_light.wav",
+    "block": "res://Assets/Audio/block.wav",
+    "tag": "res://Assets/Audio/tag.wav",
+    "ko": "res://Assets/Audio/ko.wav",
+    "victory": "res://Assets/Audio/victory.wav"
+  }
+}
